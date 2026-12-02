@@ -94,4 +94,19 @@ Decision Rule
 - Use Kinesis or Pulsar when your constraints (AWS-native or multi-tenant) demand them
 
 Common pitfalls
-- 
+- Hot partitions
+- Stop-the-world rebalance
+- Poison messages without a DLQ
+- Unbounded retention without backpressure
+- Using kafka for RPC style request/response
+- Ignoring consumer lag until retention expires
+
+Key take aways
+
+- A queue delivers each message to one consumer and deletes it. A log is an append-only, replayable record that many consumer groups read independently. These are models, not products: RabbitMQ ships both.
+- At-least-once with idempotent consumers is the honest, practical delivery guarantee. Kafka's exactly-once holds for reading, processing and writing on Kafka topics; other destinations need cooperation (offset stored with the output) rather than being impossible.
+- The partition is the unit of parallelism and the boundary of ordering. A consumer _group_ cannot have more active consumers than partitions; a share group (KIP-932, production-ready in Kafka 4.2) can, at the cost of per-partition ordering.
+- Ordering is only meaningful per partition. Design your partition key for the ordering you need (typically entity ID).
+- Partition count is nearly permanent. Increasing it later reshuffles `hash(key) % N`, and Kafka "will not attempt to automatically redistribute data in any way," so a key's history and its future live on different partitions and per-key ordering breaks across the change. Over-provision at creation.
+- DLQs are not optional. Poison messages will happen, and without a DLQ they block the entire partition indefinitely.
+- Use Kafka for ordered event streams with replay. Use SQS for zero-ops async jobs. Use RabbitMQ for rich routing and task distribution.
