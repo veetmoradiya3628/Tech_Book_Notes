@@ -8,4 +8,3 @@
 | B-tree, LSM Tree, Bloom filter, Skip lists and Consistent Hashing data structure impl |        |
 | REST API design with Go lang                                                          |        |
 | Database interaction layer with Go lang SQL, ACID, Index, Query Execution             |        |
-
