@@ -44,4 +44,9 @@
 - Abstraction in Go represented using inheritances that specifies method signatures without providing implementation, hiding internal details from the user
 - Polymorphism in Go - This is realized when different types implement the same **interface**, allowing them to be treated uniformly and enabling **dynamic dispatch** at runtime.
 - Inheritance - **Golang does not support traditional class-based inheritance** found in languages like Java or C++. ⁠ Instead, Go achieves code reuse and polymorphism through **struct embedding** and **interfaces**, adhering to a **composition over inheritance** philosophy.
- 
+
+- Class Relationships
+	- can be represented using struct field in Go lang
+	- Aggregation - Has A Weak Ownership by field of slide as a struct parameter
+	- Composition - Part of - Strong Ownership by field it self but it can not exist without parent struct who is holding it
+	
