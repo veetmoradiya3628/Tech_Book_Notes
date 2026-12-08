@@ -55,4 +55,21 @@ Enforcement points
 |Database|Connection, query cost|N/A (last line)|Narrowest|Connection pool guard|
 
 Common pitfalls
-- 
+- Fixed-window boundary bursts
+	- A client fires N requests at 11:00:59 and N more at 11:01:00, admitting 2N in one second.
+- Per-IP limits breaking shared NAT
+- Amplification from retries without Retry-After
+	- Client gets 429, immediately retries, gets 429, retries again. Retry traffic doubles every failure instead of having. Always include `Retry-After` on 429. In clients, implement capped exponential backoff with full jitter.
+- Counter leaks from failed requests
+- Over-tight limits breaking bursty traffic
+- Ignoring shared tenants in multi-tenant systems
+
+Key Takeaways
+
+- Token bucket is the default rate-limit algorithm. Start there and rarely regret it. Set capacity to 3 to 5x the refill rate for burst tolerance.
+- Per-key Redis counters with Lua scripts work until Redis becomes the bottleneck (~100K req/s per primary); then cell-based or sharded approaches take over.
+- Always return `Retry-After` on 429. Without it, clients retry in tight loops and amplify the overload.
+- Separate rate limits (abuse prevention, per-second reset) from quotas (billing, monthly reset) even if they share infrastructure. They have different reset semantics and audit needs.
+- Layer your defenses: coarse at the edge, precise at the gateway, adaptive at the service. No single layer is sufficient.
+- Adaptive concurrency limits (Netflix Vegas-style) self-tune and eliminate the need to guess a service's RPS ceiling. Use them for service-to-service calls under auto-scaling.
+- The algorithm is a two-week project. The policy (per-user, per-endpoint, per-tenant, tiered) is forever. Invest in the policy framework.
