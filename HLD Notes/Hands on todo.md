@@ -1,4 +1,3 @@
-
 | Task                                                                                  | Status |
 | ------------------------------------------------------------------------------------- | ------ |
 | SSE with angular + node/go to UI, reconnect and other use cases                       | done   |
