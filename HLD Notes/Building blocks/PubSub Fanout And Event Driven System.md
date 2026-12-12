@@ -67,13 +67,13 @@ Use push when latency matters and subscribers are fast. Use pull when throughput
 
 ## Trade offs
 
-| Approach                | Durability      | Ordering                        | Latency    | Ops Cost            | Our Pick |
+| Approach                | Durability      | Ordering                        | Latency    | Ops Cost            | Our Pick                              |
 | ----------------------- | --------------- | ------------------------------- | ---------- | ------------------- | ------------------------------------- |
 | Redis Pub/Sub           | None            | Per-connection                  | Sub-ms     | Low                 | Cache invalidation, typing indicators |
-| Kafka (consumer groups) | Retention-based | Per-partition                   | Tens of ms | High (JVM, disks)   | Ordered event streams with replay |
-| SNS + SQS               | SQS: 14 days    | Standard: none; FIFO: per-group | Tens of ms | Zero (managed)      | AWS-native durable fan-out |
-| Google Cloud Pub/Sub    | 7 days          | Per-ordering-key                | Tens of ms | Zero (managed)      | GCP-native cross-service events |
-| NATS JetStream          | Replicated      | Per-stream                      | ~10ms      | Low (single binary) | Lightweight durable messaging |
+| Kafka (consumer groups) | Retention-based | Per-partition                   | Tens of ms | High (JVM, disks)   | Ordered event streams with replay     |
+| SNS + SQS               | SQS: 14 days    | Standard: none; FIFO: per-group | Tens of ms | Zero (managed)      | AWS-native durable fan-out            |
+| Google Cloud Pub/Sub    | 7 days          | Per-ordering-key                | Tens of ms | Zero (managed)      | GCP-native cross-service events       |
+| NATS JetStream          | Replicated      | Per-stream                      | ~10ms      | Low (single binary) | Lightweight durable messaging         |
 
 ## Decision rule
 
