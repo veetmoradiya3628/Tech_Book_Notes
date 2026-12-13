@@ -27,4 +27,28 @@ RAG
 
 Agent with Tool
 - Internet search tool
-- 
+
+Characteristics of Agentic AI
+- Autonomous
+	- Ability to make decision and take actions on its own to achieve a given goal, without needing step-by-step human instructions
+	- Controlled via
+		- Permission scope
+		- Human-in-the-loop (HITL)
+		- Override controls
+		- Guardrails / Policies
+- Goal oriented
+	- Goals acts as a compass for Autonomy
+	- Goals can come with constraints
+	- Goals are stored in core memory
+- Planning
+	- It is an agent's ability to breakdown a high-level goal into a structured sequence of actions or subgoals and decide the best path to achieve the desired outcome
+	- Evaluate plan by
+		- Efficiency - which is faster ?
+		- Tool availability - Which tools are available ?
+		- Cost - does it require premium tools ?
+		- Risk - Will it fail if we get no applications ?
+		- Alignment - with constraints (remote-only? budget ?)
+- Reasoning
+- Adaptability
+- Context Awareness
+
