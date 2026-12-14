@@ -49,6 +49,52 @@ Characteristics of Agentic AI
 		- Risk - Will it fail if we get no applications ?
 		- Alignment - with constraints (remote-only? budget ?)
 - Reasoning
+	- Cognitive process through which an agentic AI system interprets information, draws conclusions, and makes decisions - both while planning ahead and while executing actions in real time.
+	- During planning
+		- Goal decomposition
+		- Tool selection
+		- Resource estimation
+	- During execution
+		- Decision-making
+		- HITL handling
+		- Error handling
 - Adaptability
+	- Agent's ability to modify its plans, strategies, or actions in response to unexpected conditions, all while staying aligned with the goal.
+	- Failure
+	- External feedback
+	- Changing goals
 - Context Awareness
+	- Short term memory
+	- Long term memory
+
+Components
+- Brain
+	- LLM
+	- Goal interpretation
+	- Planning
+	- Reasoning
+	- Tool selection
+- Orchestrator
+	- AI agent building framework
+	- Task sequencing
+	- Conditional routing
+	- Retry logic
+	- Looping & Iteration
+	- Delegation
+- Tool
+	- External access
+	- Knowledge base access
+- Memory
+	- Short-term memory
+	- Long-term memory
+	- State tracking
+- Supervisor
+	- Approval requests (HITL)
+	- Guardrails Enforcement
+	- Edge case escalation
+
+
+	- HITL
+
+
 
