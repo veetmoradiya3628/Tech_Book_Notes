@@ -1,4 +1,6 @@
 
+### Basics of AI Agents
+
 What is Agentic AI ?
 - Agentic AI is a type of AI that can take up a task or goal from a user and then work toward completing it on its own, with minimal human guidance. It plans, takes action, adapts to changes, and seeks help only when necessary.
 
@@ -92,9 +94,26 @@ Components
 	- Approval requests (HITL)
 	- Guardrails Enforcement
 	- Edge case escalation
-
-
 	- HITL
 
+Async programming
+Sub-routine vs. Co-routine
+Parallelism vs. Concurrency
 
+### Pydantic
+- Widely used data validation & settings management library for python, utilizing type hints to ensure data structure integrity.
+- Features
+	- Data validation & parsing
+	- Type hint integration
+	- Fast performance
+	- strict and lex modes
+	- clear error handling
+	- JSON schema generation
+
+### LangChain
+
+UV package manager
+- uv init
+- uv venv
+- uv add -r <req.txt>
 
